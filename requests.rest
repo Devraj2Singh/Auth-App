@@ -1,0 +1,20 @@
+POST  http://localhost:7000/api/users
+Content-Type: application/json
+
+{
+    "email": "devrajs9199@gmail.com",
+    "password":"123456"
+}
+
+###
+POST  http://localhost:7000/api/users/register
+Content-Type: application/json
+
+# {
+#     "email": "devrajs9199@gmail.com",
+#     "password":"123456"
+# }
+
+###
+GET  http://localhost:7000/api/users/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4ODg1YmIwNWZmODNmZTI0YTY2Y2ZiMyIsInVzZXJuYW1lIjoiRGV2cmFqIiwiZW1haWwiOiJoaTEyM0BnbWFpbC5jb20iLCJpYXQiOjE3NTM5NDQ5ODIsImV4cCI6MTc1Mzk0ODU4Mn0.fHxR6NqMon6lemUPhHWJ8CX1BdqqN_2mWQyhgkBx6IY

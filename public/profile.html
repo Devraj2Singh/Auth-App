@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Profile</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>User Profile</h1>
+    <div id="profile-container">Loading profile...</div>
+    <button id="logout-btn" class="btn">Logout</button>
+  </div>
+
+  <script>
+    // Function to fetch user profile using JWT token stored in localStorage
+    async function fetchProfile() {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert("You are not logged in!");
+        window.location.href = '/login.html';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/users/profile', {
+          headers: {
+            'Authorization': 'Bearer ' + token
+          }
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          alert("Session expired or unauthorized. Please login again.");
+          localStorage.removeItem('token');
+          window.location.href = '/login.html';
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch profile');
+        }
+
+        const user = await response.json();
+
+        // Show user info
+        const container = document.getElementById('profile-container');
+        container.innerHTML = `
+          <p><strong>ID:</strong> ${user.id}</p>
+          <p><strong>Username:</strong> ${user.username}</p>
+          <p><strong>Email:</strong> ${user.email}</p>
+        `;
+      } catch (error) {
+        console.error(error);
+        alert('Error fetching profile data.');
+      }
+    }
+
+    // Logout handler
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = '/login.html';
+    });
+
+    // Fetch profile on page load
+    fetchProfile();
+  </script>
+</body>
+</html>
